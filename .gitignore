@@ -1,0 +1,16 @@
+# API keys — copy config.sample.js → config.js and add your Groq key
+applypilot/extension/src/config.js
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+*.suo
+*.user

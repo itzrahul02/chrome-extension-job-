@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ApplyPilot</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f8fafc;
+      color: #1e293b;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .header {
+      background: #fff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo { display: flex; align-items: center; gap: 10px; }
+    .logo-mark {
+      width: 34px; height: 34px;
+      background: #2563eb; border-radius: 8px;
+      color: #fff; font-weight: 700; font-size: 18px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .logo-text { font-weight: 700; font-size: 15px; color: #1e293b; }
+    .logo-sub  { font-size: 11px; color: #94a3b8; }
+    .header-right { display: flex; align-items: center; gap: 8px; }
+    .plan-badge {
+      background: #eff6ff; color: #2563eb;
+      border: 1px solid #bfdbfe;
+      border-radius: 99px; padding: 2px 10px;
+      font-size: 11px; font-weight: 600;
+    }
+    .icon-btn {
+      background: none; border: none; cursor: pointer;
+      color: #94a3b8; font-size: 18px; padding: 4px;
+      border-radius: 6px; transition: background 0.15s;
+    }
+    .icon-btn:hover { background: #f1f5f9; color: #475569; }
+
+    /* Status banner */
+    .status-banner {
+      margin: 12px 16px 0;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      display: none;
+    }
+    .status-banner.info  { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .status-banner.success { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+    .status-banner.error { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+    .status-banner.show { display: block; }
+
+    /* Page detected */
+    .detected-card {
+      margin: 12px 16px 0;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .detected-label { font-size: 11px; color: #94a3b8; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 4px; }
+    .detected-site { font-size: 15px; font-weight: 600; color: #1e293b; display: flex; align-items: center; gap: 6px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; flex-shrink: 0; }
+    .dot.inactive { background: #e2e8f0; }
+
+    /* Main actions */
+    .actions { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .btn-primary {
+      width: 100%; padding: 13px;
+      background: #2563eb; color: #fff;
+      border: none; border-radius: 10px;
+      font-size: 14px; font-weight: 600; cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn-primary:hover  { background: #1d4ed8; }
+    .btn-primary:active { transform: scale(0.98); }
+    .btn-primary:disabled { background: #93c5fd; cursor: not-allowed; }
+    .btn-secondary {
+      width: 100%; padding: 12px;
+      background: #fff; color: #2563eb;
+      border: 2px solid #2563eb; border-radius: 10px;
+      font-size: 14px; font-weight: 600; cursor: pointer;
+      transition: background 0.15s;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn-secondary:hover { background: #eff6ff; }
+
+    /* Stats */
+    .stats-section { padding: 0 16px; }
+    .stats-title { font-size: 12px; color: #94a3b8; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 8px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .stat-card {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 10px;
+      padding: 12px 8px; text-align: center;
+    }
+    .stat-num { font-size: 22px; font-weight: 700; color: #2563eb; }
+    .stat-label { font-size: 10px; color: #94a3b8; margin-top: 2px; }
+
+    /* Activity */
+    .activity-section { padding: 16px; flex: 1; }
+    .activity-title { font-size: 12px; color: #94a3b8; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 8px; }
+    .activity-item {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 10px;
+      padding: 12px; margin-bottom: 8px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .job-role  { font-size: 13px; font-weight: 600; }
+    .job-co    { font-size: 11px; color: #64748b; margin-top: 2px; }
+    .pill {
+      font-size: 10px; font-weight: 600; border-radius: 99px;
+      padding: 3px 10px; white-space: nowrap;
+    }
+    .pill-applied { background: #eff6ff; color: #2563eb; }
+    .pill-sent    { background: #f0fdf4; color: #15803d; }
+    .empty-state  { color: #94a3b8; font-size: 13px; text-align: center; padding: 20px 0; }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid #e2e8f0;
+      padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: #fff;
+    }
+    .footer a { font-size: 12px; color: #64748b; text-decoration: none; }
+    .footer a:hover { color: #2563eb; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo">
+      <div class="logo-mark">A</div>
+      <div>
+        <div class="logo-text">ApplyPilot</div>
+        <div class="logo-sub">Job application assistant</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <span class="plan-badge" id="planBadge">Free</span>
+      <button class="icon-btn" id="settingsBtn" title="Settings">⚙</button>
+    </div>
+  </div>
+
+  <!-- Status banner -->
+  <div class="status-banner" id="statusBanner"></div>
+
+  <!-- Detected page -->
+  <div class="detected-card">
+    <div class="detected-label">Current page</div>
+    <div class="detected-site">
+      <span class="dot" id="detectedDot"></span>
+      <span id="detectedSite">Not a supported job site</span>
+    </div>
+  </div>
+
+  <!-- Actions -->
+  <div class="actions">
+    <button class="btn-primary" id="autofillBtn" disabled>
+      ✦ Autofill This Application
+    </button>
+    <button class="btn-secondary" id="linkedinBtn">
+      🔗 Find LinkedIn Connections
+    </button>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-section">
+    <div class="stats-title">Your progress</div>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-num" id="statApplied">0</div><div class="stat-label">Applied</div></div>
+      <div class="stat-card"><div class="stat-num" id="statReferrals">0</div><div class="stat-label">Referrals</div></div>
+      <div class="stat-card"><div class="stat-num" id="statPending">0</div><div class="stat-label">Pending</div></div>
+    </div>
+  </div>
+
+  <!-- Activity -->
+  <div class="activity-section">
+    <div class="activity-title">Recent applications</div>
+    <div id="activityList"><div class="empty-state">No applications tracked yet</div></div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <a href="#" id="profileLink">Edit Profile</a>
+    <a href="#" id="upgradeLink">Upgrade to Pro</a>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>

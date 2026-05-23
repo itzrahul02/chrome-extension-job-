@@ -1,0 +1,250 @@
+/* ApplyPilot Floating Panel */
+#applypilot-panel-root {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  width: 340px;
+  max-height: calc(100vh - 24px);
+  z-index: 2147483647;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+  color: #1e293b;
+  line-height: 1.5;
+  pointer-events: auto;
+}
+
+#applypilot-panel-root * {
+  box-sizing: border-box;
+}
+
+#applypilot-panel-root .ap-panel {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 12px 48px rgba(0,0,0,0.18), 0 2px 8px rgba(0,0,0,0.08);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 24px);
+  animation: ap-slide-in 0.25s ease-out;
+}
+
+@keyframes ap-slide-in {
+  from { opacity: 0; transform: translateX(20px) scale(0.96); }
+  to   { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+#applypilot-panel-root .ap-header {
+  padding: 14px 16px;
+  border-bottom: 1px solid #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  flex-shrink: 0;
+}
+
+#applypilot-panel-root .ap-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#applypilot-panel-root .ap-logo-mark {
+  width: 32px;
+  height: 32px;
+  background: #2563eb;
+  border-radius: 8px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#applypilot-panel-root .ap-logo-text {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+#applypilot-panel-root .ap-logo-sub {
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+#applypilot-panel-root .ap-header-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#applypilot-panel-root .ap-badge {
+  background: #eff6ff;
+  color: #2563eb;
+  border: 1px solid #bfdbfe;
+  border-radius: 99px;
+  padding: 2px 8px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+#applypilot-panel-root .ap-icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #94a3b8;
+  font-size: 18px;
+  padding: 4px;
+  border-radius: 6px;
+  transition: background 0.15s;
+  line-height: 1;
+}
+
+#applypilot-panel-root .ap-icon-btn:hover {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+#applypilot-panel-root .ap-body {
+  padding: 14px 16px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+#applypilot-panel-root .ap-banner {
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 12px;
+  display: none;
+}
+
+#applypilot-panel-root .ap-banner.show { display: block; }
+#applypilot-panel-root .ap-banner.info { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+#applypilot-panel-root .ap-banner.success { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+#applypilot-panel-root .ap-banner.error { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+
+#applypilot-panel-root .ap-detected {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 14px;
+}
+
+#applypilot-panel-root .ap-detected-label {
+  font-size: 10px;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+#applypilot-panel-root .ap-detected-site {
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#applypilot-panel-root .ap-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  flex-shrink: 0;
+}
+
+#applypilot-panel-root .ap-dot.inactive {
+  background: #cbd5e1;
+}
+
+#applypilot-panel-root .ap-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+#applypilot-panel-root .ap-btn-primary {
+  width: 100%;
+  padding: 11px 14px;
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+}
+
+#applypilot-panel-root .ap-btn-primary:hover { background: #1d4ed8; }
+#applypilot-panel-root .ap-btn-primary:active { transform: scale(0.98); }
+#applypilot-panel-root .ap-btn-primary:disabled { background: #93c5fd; cursor: not-allowed; }
+
+#applypilot-panel-root .ap-btn-secondary {
+  width: 100%;
+  padding: 10px 14px;
+  background: #fff;
+  color: #2563eb;
+  border: 2px solid #2563eb;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+#applypilot-panel-root .ap-btn-secondary:hover { background: #eff6ff; }
+
+#applypilot-panel-root .ap-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+#applypilot-panel-root .ap-stat {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px 6px;
+  text-align: center;
+}
+
+#applypilot-panel-root .ap-stat-num {
+  font-size: 20px;
+  font-weight: 700;
+  color: #2563eb;
+}
+
+#applypilot-panel-root .ap-stat-label {
+  font-size: 10px;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+#applypilot-panel-root .ap-footer {
+  border-top: 1px solid #f0f0f0;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fafafa;
+  flex-shrink: 0;
+}
+
+#applypilot-panel-root .ap-footer a {
+  font-size: 11px;
+  color: #64748b;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#applypilot-panel-root .ap-footer a:hover {
+  color: #2563eb;
+}

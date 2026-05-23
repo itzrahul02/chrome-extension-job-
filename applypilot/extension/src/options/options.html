@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ApplyPilot – Settings</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f8fafc;
+      color: #1e293b;
+      min-height: 100vh;
+    }
+    .container { max-width: 720px; margin: 0 auto; padding: 40px 24px; }
+    .page-title { font-size: 24px; font-weight: 700; margin-bottom: 4px; }
+    .page-sub { color: #64748b; font-size: 14px; margin-bottom: 32px; }
+    .card {
+      background: #fff; border: 1px solid #e2e8f0;
+      border-radius: 12px; padding: 24px; margin-bottom: 24px;
+    }
+    .card-title { font-size: 16px; font-weight: 600; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+    .card-title .badge { font-size: 10px; background: #dbeafe; color: #1d4ed8; padding: 2px 8px; border-radius: 99px; font-weight: 600; }
+    .form-row { margin-bottom: 14px; }
+    .form-row label { display: block; font-size: 12px; font-weight: 500; color: #64748b; margin-bottom: 4px; text-transform: uppercase; letter-spacing: .4px; }
+    .form-row input, .form-row textarea, .form-row select {
+      width: 100%; padding: 9px 12px; border: 1px solid #d1d5db;
+      border-radius: 8px; font-size: 14px; color: #1e293b; background: #fff; outline: none;
+      transition: border-color 0.15s;
+    }
+    .form-row input:focus, .form-row textarea:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+    .form-row textarea { resize: vertical; min-height: 70px; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+    .hint { font-size: 11px; color: #94a3b8; margin-top: 4px; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .tag { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; border-radius: 6px; padding: 4px 10px; font-size: 12px; font-weight: 500; display: flex; align-items: center; gap: 4px; }
+    .tag .remove-tag { cursor: pointer; opacity: 0.6; font-size: 14px; line-height: 1; }
+    .tag .remove-tag:hover { opacity: 1; }
+    .add-row { display: flex; gap: 8px; margin-top: 8px; }
+    .add-row input { flex: 1; }
+    .add-btn { background: #2563eb; color: #fff; border: none; border-radius: 8px; padding: 8px 14px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .add-btn:hover { background: #1d4ed8; }
+    .section-divider { border: none; border-top: 1px solid #f1f5f9; margin: 20px 0; }
+    .exp-item { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; margin-bottom: 10px; }
+    .exp-item .exp-header { display: flex; justify-content: space-between; align-items: flex-start; }
+    .exp-item .exp-title { font-size: 14px; font-weight: 600; }
+    .exp-item .exp-sub { font-size: 12px; color: #64748b; }
+    .remove-btn { background: none; border: none; color: #ef4444; cursor: pointer; font-size: 18px; }
+    .edit-btn { background: none; border: none; color: #2563eb; cursor: pointer; font-size: 16px; margin-right: 4px; }
+    .edit-btn:hover { color: #1d4ed8; }
+    .exp-item .exp-desc { font-size: 12px; color: #475569; margin-top: 6px; line-height: 1.5; white-space: pre-wrap; max-height: 200px; overflow-y: auto; }
+    .exp-item .exp-desc-list { margin: 0 0 0 18px; padding: 0; }
+    .exp-item .exp-desc-list li { margin: 0 0 4px 0; }
+    .exp-item .exp-desc-para { white-space: pre-wrap; }
+    .save-btn { background: #2563eb; color: #fff; border: none; border-radius: 8px; padding: 12px 32px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .save-btn:hover { background: #1d4ed8; }
+    .save-msg { display: none; font-size: 13px; color: #22c55e; margin-left: 12px; font-weight: 500; }
+    .secondary-btn { background: #fff; color: #2563eb; border: 1px solid #93c5fd; border-radius: 8px; padding: 9px 16px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .secondary-btn:hover { background: #eff6ff; }
+    .parse-status { font-size: 12px; margin-top: 10px; display: none; font-weight: 500; }
+    .parsed-preview { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px; padding: 14px; margin-top: 14px; display: none; }
+    .parsed-preview h4 { font-size: 13px; color: #15803d; margin-bottom: 8px; }
+    .parsed-preview .parsed-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 12px; }
+    .parsed-preview .parsed-grid .pk { color: #64748b; font-weight: 500; }
+    .parsed-preview .parsed-grid .pv { color: #1e293b; }
+    .parsed-preview .parsed-section { grid-column: 1 / -1; margin-top: 8px; }
+    .parsed-preview .parsed-section-title { font-size: 12px; color: #166534; font-weight: 600; margin: 6px 0; }
+    .parsed-preview .parsed-item { background: #ffffff; border: 1px solid #dcfce7; border-radius: 8px; padding: 8px 10px; margin-bottom: 6px; }
+    .parsed-preview .parsed-item-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .parsed-preview .parsed-item-title { font-size: 12px; color: #1f2937; font-weight: 600; }
+    .parsed-preview .parsed-item-sub { font-size: 11px; color: #64748b; margin-top: 2px; }
+    .parsed-preview .parsed-remove-btn { background: none; border: none; color: #ef4444; cursor: pointer; font-size: 16px; line-height: 1; padding: 0; }
+    .parsed-preview .parsed-remove-btn:hover { color: #dc2626; }
+    .apply-parsed-btn { margin-top: 12px; background: #16a34a; color: #fff; border: none; border-radius: 8px; padding: 9px 16px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .apply-parsed-btn:hover { background: #15803d; }
+    .cancel-form-btn { color: #ef4444; border-color: #fca5a5; font-size: 12px; padding: 8px 14px; }
+    .cancel-form-btn:hover { background: #fef2f2; }
+    .custom-section-block { margin-bottom: 14px; }
+    .custom-section-title { font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="page-title">ApplyPilot Settings</div>
+    <div class="page-sub">Upload your resume to auto-extract details, then review and add more info.</div>
+
+    <!-- ─── Resume Agent ─── -->
+    <div class="card">
+      <div class="card-title">Resume Agent <span class="badge">AI Parser</span></div>
+
+      <div class="form-row">
+        <label for="resumeFile">Upload Resume</label>
+        <input type="file" id="resumeFile" accept=".pdf,.docx,.doc,.txt,.rtf,.html" />
+        <div class="hint">Supports PDF, DOCX, TXT, RTF. AI (Groq) will extract all sections automatically.</div>
+      </div>
+      <button class="secondary-btn" id="parseResumeBtn">🔍 Parse Resume</button>
+      <div class="parse-status" id="parseStatus"></div>
+      <div class="parsed-preview" id="parsedPreview">
+        <h4>Extracted Details Preview</h4>
+        <div class="parsed-grid" id="parsedGrid"></div>
+        <button class="apply-parsed-btn" id="applyParsedBtn">✓ Apply to Profile Below</button>
+      </div>
+    </div>
+
+    <!-- ─── Personal Info ─── -->
+    <div class="card">
+      <div class="card-title">👤 Personal Information</div>
+      <div class="form-row-2">
+        <div class="form-row"><label for="firstName">First Name</label><input type="text" id="firstName" /></div>
+        <div class="form-row"><label for="lastName">Last Name</label><input type="text" id="lastName" /></div>
+      </div>
+      <div class="form-row"><label for="email">Email</label><input type="email" id="email" /></div>
+      <div class="form-row"><label for="phone">Phone</label><input type="tel" id="phone" /></div>
+      <div class="form-row-3">
+        <div class="form-row"><label for="city">City</label><input type="text" id="city" /></div>
+        <div class="form-row"><label for="state">State</label><input type="text" id="state" /></div>
+        <div class="form-row"><label for="country">Country</label><input type="text" id="country" /></div>
+      </div>
+      <div class="form-row"><label for="zip">ZIP / Postal Code</label><input type="text" id="zip" /></div>
+      <div class="form-row"><label for="address">Address</label><input type="text" id="address" /></div>
+    </div>
+
+    <!-- ─── Education ─── -->
+    <div class="card">
+      <div class="card-title">🎓 Education</div>
+      <div id="educationList"></div>
+      <button class="secondary-btn" id="showEduFormBtn" style="margin-top:8px;">+ Add Education</button>
+      <div id="eduFormSection" style="display:none;margin-top:14px;">
+        <hr class="section-divider" />
+        <div class="form-row-2">
+          <div class="form-row"><label>Degree</label><input type="text" id="addEduDegree" /></div>
+          <div class="form-row"><label>Field of Study</label><input type="text" id="addEduField" /></div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-row"><label>College / University</label><input type="text" id="addEduCollege" /></div>
+          <div class="form-row"><label>CGPA / Percentage</label><input type="text" id="addEduGPA" /></div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-row"><label>Location</label><input type="text" id="addEduLocation" placeholder="e.g. Boston, MA" /></div>
+          <div class="form-row"></div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-row"><label>Start Year</label><input type="text" id="addEduStart" placeholder="e.g. 2019" /></div>
+          <div class="form-row"><label>End Year</label><input type="text" id="addEduEnd" placeholder="e.g. 2023 or Present" /></div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="add-btn" id="addEduBtn">✓ Save Education</button>
+          <button class="secondary-btn cancel-form-btn" data-cancel="eduFormSection">✕ Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── Experience ─── -->
+    <div class="card">
+      <div class="card-title">💼 Experience</div>
+      <div id="experienceList"></div>
+      <button class="secondary-btn" id="showExpFormBtn" style="margin-top:8px;">+ Add Experience</button>
+      <div id="expFormSection" style="display:none;margin-top:14px;">
+        <hr class="section-divider" />
+        <div class="form-row-2">
+          <div class="form-row"><label>Job Title</label><input type="text" id="addExpTitle" /></div>
+          <div class="form-row"><label>Company</label><input type="text" id="addExpCompany" /></div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-row"><label>Location</label><input type="text" id="addExpLocation" placeholder="e.g. New York, NY" /></div>
+          <div class="form-row"></div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-row"><label>Start Date</label><input type="text" id="addExpStart" placeholder="e.g. Jan 2023 or 2023" /></div>
+          <div class="form-row">
+            <label>End Date</label>
+            <input type="text" id="addExpEnd" placeholder="e.g. Dec 2024 or Present" />
+            <div style="margin-top:4px;"><label style="font-size:12px;cursor:pointer;"><input type="checkbox" id="addExpPresent" style="margin-right:4px;" /> Currently working here</label></div>
+          </div>
+        </div>
+        <div class="form-row"><label>Description</label><textarea id="addExpDesc" placeholder="Use bullet points (one per line) or a paragraph"></textarea></div>
+        <div style="display:flex;gap:8px;">
+          <button class="add-btn" id="addExpBtn">✓ Save Experience</button>
+          <button class="secondary-btn cancel-form-btn" data-cancel="expFormSection">✕ Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── Projects ─── -->
+    <div class="card">
+      <div class="card-title">🚀 Projects</div>
+      <div id="projectsList"></div>
+      <button class="secondary-btn" id="showProjFormBtn" style="margin-top:8px;">+ Add Project</button>
+      <div id="projFormSection" style="display:none;margin-top:14px;">
+        <hr class="section-divider" />
+        <div class="form-row"><label>Project Title</label><input type="text" id="addProjTitle" /></div>
+        <div class="form-row-2">
+          <div class="form-row"><label>Tech Stack</label><input type="text" id="addProjTech" /></div>
+          <div class="form-row"><label>Date</label><input type="text" id="addProjDate" /></div>
+        </div>
+        <div class="form-row"><label>Description</label><textarea id="addProjDesc"></textarea></div>
+        <div style="display:flex;gap:8px;">
+          <button class="add-btn" id="addProjBtn">✓ Save Project</button>
+          <button class="secondary-btn cancel-form-btn" data-cancel="projFormSection">✕ Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── Achievements ─── -->
+    <div class="card">
+      <div class="card-title">🏆 Achievements &amp; Awards</div>
+      <div class="form-row">
+        <label>Achievements</label>
+        <div class="tag-list" id="achievementsTags"></div>
+        <div class="add-row">
+          <input type="text" id="addAchievementInput" />
+          <button class="add-btn" id="addAchievementBtn">Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── Skills & Certifications ─── -->
+    <div class="card">
+      <div class="card-title">🛠 Skills & Certifications</div>
+      <div class="form-row">
+        <label>Skills</label>
+        <div class="tag-list" id="skillTags"></div>
+        <div class="add-row">
+          <input type="text" id="addSkillInput" />
+          <button class="add-btn" id="addSkillBtn">Add</button>
+        </div>
+      </div>
+      <hr class="section-divider" />
+      <div class="form-row">
+        <label>Certifications</label>
+        <div class="tag-list" id="certTags"></div>
+        <div class="add-row">
+          <input type="text" id="addCertInput" />
+          <button class="add-btn" id="addCertBtn">Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── Dynamic Custom Sections ─── -->
+    <div class="card" id="customSectionsCard" style="display:none;">
+      <div class="card-title">📋 Other Sections</div>
+      <div id="customSectionsContainer"></div>
+    </div>
+
+    <!-- ─── Custom Autofill Fields ─── -->
+    <div class="card">
+      <div class="card-title">🎯 Custom Autofill Fields <span class="badge">Smart Match</span></div>
+      <div class="hint" style="margin-bottom:12px;">Add custom field name + value pairs. The extension will auto-generate synonyms to match similar labels on any form.</div>
+      <div id="customFieldsList"></div>
+      <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
+        <input type="text" id="addCustomFieldName" placeholder="Field label (e.g. Visa Status)" style="flex:1;min-width:140px;padding:9px 12px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;" />
+        <input type="text" id="addCustomFieldValue" placeholder="Value (e.g. H1B)" style="flex:1;min-width:140px;padding:9px 12px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;" />
+        <button class="add-btn" id="addCustomFieldBtn">+ Add Field</button>
+      </div>
+    </div>
+
+    <!-- ─── URLs & Links ─── -->
+    <div class="card">
+      <div class="card-title">🔗 Links</div>
+      <div class="form-row"><label for="linkedin">LinkedIn</label><input type="url" id="linkedin" /></div>
+      <div class="form-row"><label for="github">GitHub</label><input type="url" id="github" /></div>
+      <div class="form-row"><label for="portfolio">Portfolio / Website</label><input type="url" id="portfolio" /></div>
+      <div class="form-row"><label for="otherUrl">Other URL</label><input type="url" id="otherUrl" /></div>
+    </div>
+
+    <!-- ─── Additional ─── -->
+    <div class="card">
+      <div class="card-title">📝 Additional Details</div>
+      <div class="form-row-2">
+        <div class="form-row"><label for="yearsExp">Years of Experience</label><input type="number" id="yearsExp" min="0" max="50" /></div>
+        <div class="form-row"><label for="salary">Expected Salary</label><input type="text" id="salary" /></div>
+      </div>
+      <div class="form-row"><label for="noticePeriod">Notice Period</label><input type="text" id="noticePeriod" /></div>
+      <div class="form-row"><label for="coverLetter">Default Cover Letter</label><textarea id="coverLetter" rows="4"></textarea></div>
+    </div>
+
+    <!-- ─── Preferences ─── -->
+    <div class="card">
+      <div class="card-title">⚙ Preferences</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;">
+        <div><div style="font-size:14px;font-weight:500;">Auto-queue referral messages</div><div class="hint">Queue messages when connections found</div></div>
+        <label class="toggle"><input type="checkbox" id="autoQueue" /><span class="slider"></span></label>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;">
+        <div><div style="font-size:14px;font-weight:500;">Daily referral limit</div></div>
+        <select id="dailyLimit" style="width:80px;padding:6px 8px;border:1px solid #d1d5db;border-radius:8px;">
+          <option value="5">5</option><option value="10" selected>10</option><option value="20">20</option><option value="50">50</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;">
+      <button class="save-btn" id="saveBtn">💾 Save All Settings</button>
+      <span class="save-msg" id="saveMsg">Saved!</span>
+    </div>
+  </div>
+  <script src="../../lib/pdf.min.js"></script>
+  <script src="../config.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
