@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "ApplyPilot",
-  "version": "1.0.0",
+  "version": "1.0.3",
   "description": "Autofill job applications and send referral requests to LinkedIn connections.",
   "permissions": [
     "storage",

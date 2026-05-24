@@ -1642,6 +1642,10 @@ function saveSettings() {
   };
 
   chrome.storage.sync.set({ profile, settings }, () => {
+    // Also store Groq API key in local storage for content script access
+    if (typeof GROQ_API_KEY !== 'undefined' && GROQ_API_KEY && GROQ_API_KEY !== 'your_groq_api_key_here') {
+      chrome.storage.local.set({ groqApiKey: GROQ_API_KEY });
+    }
     const msg = document.getElementById('saveMsg');
     msg.style.display = 'inline';
     setTimeout(() => { msg.style.display = 'none'; }, 2500);
@@ -1649,6 +1653,10 @@ function saveSettings() {
 }
 
 function loadSettings() {
+  // Store API key on first load so content scripts can access it
+  if (typeof GROQ_API_KEY !== 'undefined' && GROQ_API_KEY && GROQ_API_KEY !== 'your_groq_api_key_here') {
+    chrome.storage.local.set({ groqApiKey: GROQ_API_KEY });
+  }
   chrome.storage.sync.get(['profile', 'settings'], ({ profile = {}, settings = {} }) => {
     SIMPLE_FIELDS.forEach(key => {
       const el = document.getElementById(key);

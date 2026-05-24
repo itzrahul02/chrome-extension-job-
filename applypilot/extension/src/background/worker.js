@@ -24,7 +24,7 @@ chrome.action.onClicked.addListener(async (tab) => {
     // Content scripts not injected yet — inject them first, then toggle
     await chrome.scripting.executeScript({
       target: { tabId: tab.id },
-      files: ['src/content/autofill.js', 'src/content/panel.js'],
+      files: ['src/config.js', 'src/content/autofill.js', 'src/content/panel.js'],
     });
     await chrome.scripting.insertCSS({
       target: { tabId: tab.id },
